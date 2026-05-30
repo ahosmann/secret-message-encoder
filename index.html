@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secret Message Encoder</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Secret Message Encoder</h1>
+      <p class="subtitle">Create emoji-coded messages with a decoder key</p>
+    </header>
+
+    <main>
+      <section class="input-section">
+        <div class="form-group">
+          <label for="header-input">Header (optional)</label>
+          <input type="text" id="header-input" placeholder="e.g., Happy Birthday!">
+        </div>
+
+        <div class="form-group">
+          <label for="subtext-input">Subtext (optional)</label>
+          <input type="text" id="subtext-input" placeholder="e.g., Can you decode this message?">
+        </div>
+
+        <div class="form-group">
+          <label for="message-input">Your Secret Message</label>
+          <textarea id="message-input" rows="4" placeholder="Type your message here..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="category-select">Emoji Style</label>
+          <select id="category-select">
+            <option value="random">Random Mix</option>
+            <option value="food">Food</option>
+            <option value="animals">Animals</option>
+          </select>
+        </div>
+
+        <button id="encode-btn" class="btn btn-primary">Encode Message</button>
+      </section>
+
+      <section class="output-section" id="output-section" style="display: none;">
+        <div class="output-header">
+          <h2>Your Encoded Message</h2>
+          <div class="export-buttons">
+            <button id="download-png-btn" class="btn btn-secondary">Download PNG</button>
+            <button id="download-pdf-btn" class="btn btn-secondary">Download PDF</button>
+            <button id="print-btn" class="btn btn-secondary">Print</button>
+          </div>
+        </div>
+
+        <div id="printable-area">
+          <div id="message-display" class="message-display">
+            <div id="display-header" class="display-header"></div>
+            <div id="display-subtext" class="display-subtext"></div>
+            <div id="encoded-message" class="encoded-message"></div>
+          </div>
+
+          <div id="decoder-key" class="decoder-key">
+            <h3>Decoder Key</h3>
+            <div id="key-grid" class="key-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="history-section" id="history-section">
+        <h2>Saved Messages</h2>
+        <div id="history-list" class="history-list">
+          <p class="empty-history">No saved messages yet</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="emojis.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
